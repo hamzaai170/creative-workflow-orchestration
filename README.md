@@ -2,7 +2,9 @@
 
 A prototype that chains the stages of a creative job (research, concept, prompt drafting, image and video creation, review and revision) into one workflow. AI agents handle the repeatable steps. A person approves the work before anything is published.
 
-This repo is a write-up of the design. It contains no client data.
+This repo has the design write-up and a small runnable demo of the orchestration logic. It contains no client data.
+
+**About the demo:** it runs offline with stand-in tools (a deterministic text generator in place of a real model, and prompt files in place of images and video), so you can see how the planning, tool routing, context handling, approval gate and reliability checks work without any API keys. To use real models, replace `ask()` in `llm.py` and the stand-in in `generate()` in `orchestrator.py`.
 
 **Stack:** n8n, Python, multimodal LLMs, Runway (plus image tools such as Midjourney, Stable Diffusion/ComfyUI, Adobe Firefly and Leonardo AI for comparison)
 
@@ -50,6 +52,29 @@ The same approach I use on chat and voice bots at work:
 - Style consistency across a series of images is hard to keep without tight prompts and references.
 - Image and video tools change quickly, so tool choice needs reviewing often.
 - Automatic checks catch format and rule problems, but a person still judges taste and brief fit.
+
+## Run the demo
+
+Needs Python 3.9 or newer.
+
+```bash
+# run the pipeline with a human review step (type notes to revise, or press Enter to approve)
+python orchestrator.py "poster for a jazz night, warm lighting" --assets image,video
+
+# check consistency: run the same brief 5 times and compare the prompts
+python evaluate.py "poster for a jazz night, warm lighting" --runs 5
+
+# tests
+pip install pytest
+pytest
+```
+
+| File | What it does |
+|---|---|
+| `orchestrator.py` | Plans the steps, runs research and concept, routes each asset type to a tool, and holds the human approval gate with a revision limit |
+| `llm.py` | Model layer (offline stand-in; replace with a real model call) |
+| `evaluate.py` | Runs one brief several times and reports how consistent the prompts are |
+| `tests/` | pytest checks for planning, tool routing, the revision loop and the revision limit |
 
 ## About
 
