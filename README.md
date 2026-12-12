@@ -1,8 +1,8 @@
 # Creative Workflow Orchestration: a human-in-the-loop AI pipeline
 
-A prototype that chains the stages of a creative job (research, concept, prompt drafting, image and video creation, review and revision) into one workflow. AI agents handle the repeatable steps. A person approves the work before anything is published.
+A small runnable demo of the orchestration pattern behind my creative workflow prototype. It chains the stages of a creative job (research, concept, prompt drafting, image and video creation, review and revision) into one workflow. AI agents handle the repeatable steps. A person approves the work before anything is published.
 
-This repo has the design write-up and a small runnable demo of the orchestration logic. It contains no client data.
+This repo has the design write-up and the demo code. My own prototype used n8n, Python, multimodal models and Runway. It contains no client data.
 
 **About the demo:** it runs offline with stand-in tools (a deterministic text generator in place of a real model, and prompt files in place of images and video), so you can see how the planning, tool routing, context handling, approval gate and reliability checks work without any API keys. To use real models, replace `ask()` in `llm.py` and the stand-in in `generate()` in `orchestrator.py`.
 
